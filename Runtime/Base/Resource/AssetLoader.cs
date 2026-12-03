@@ -42,6 +42,12 @@ namespace UniFramework
 
             m_ResourceLoader.LoadAssetAsync<T>(assetKey, handle =>
             {
+                if (m_Disposed)
+                {
+                    m_ResourceLoader.UnloadAsset(handle);
+                    return;
+                }
+
                 Track(handle);
                 onCompleted?.Invoke(handle);
             }, onFailed);
