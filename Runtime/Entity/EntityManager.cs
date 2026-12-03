@@ -143,9 +143,24 @@ namespace UniFramework
             {
                 foreach (Entity entity in entityGroup.GetAllEntities())
                 {
-                    if (entity != null)
+                    if (entity == null)
+                    {
+                        continue;
+                    }
+
+                    GameObject instance = entity.gameObject;
+                    try
                     {
                         InternalHideEntity(entity, true, null);
+                    }
+                    catch (Exception exception)
+                    {
+                        Debug.LogException(exception);
+                        if (instance)
+                        {
+                            instance.SetActive(false);
+                            GameObject.Destroy(instance);
+                        }
                     }
                 }
             }
