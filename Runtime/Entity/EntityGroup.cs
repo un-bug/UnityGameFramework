@@ -97,6 +97,12 @@ namespace UniFramework
         {
             if (!m_EntityPools.TryGetValue(entity.EntityAssetKey, out ObjectPool<Entity> pool))
             {
+                if (InstanceRoot == null)
+                {
+                    GameObject.Destroy(entity.gameObject);
+                    return;
+                }
+
                 Debug.LogError($"Entity pool '{entity.EntityAssetKey}' does not exist.");
                 return;
             }
